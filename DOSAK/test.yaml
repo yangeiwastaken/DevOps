@@ -1,0 +1,8 @@
+app:
+  name: my-web-app
+  replicas: 5
+  containers:
+  - name: frontend
+    image: nginx:latest
+  - name: backend
+    image: python:3.9
