@@ -1,6 +1,6 @@
 import argparse
 import sys
-from dosak.modules import health
+from dosak.modules import health, yaml_tools
 
 def main():
     parser = argparse.ArgumentParser(
@@ -27,6 +27,34 @@ def main():
     health_parser.add_argument("--notify", action="store_true", help="Send Discord alert on failure")
     health_parser.add_argument("--report", action="store_true", help="Send FULL Discord alert on every run")
     health_parser.set_defaults(func=health.run_check) 
+
+     # 2. YAML SUBCOMMAND
+    yaml_parser = subparsers.add_parser("yaml", help="YAML configuration tools")
+    yaml_sub = yaml_parser.add_subparsers(dest="yaml_command", required=True)
+
+    # --- dosak yaml get <file> <key> ---
+    yaml_get = yaml_sub.add_parser("-get", help="Extract a value")
+    yaml_get.add_argument("--file", help="Path to YAML file")
+    yaml_get.add_argument("--key", help="Key path (e.g. spec.replicas)")
+    yaml_get.set_defaults(func=yaml_tools.get_value)
+
+    # --- dosak yaml set <file> <key> <value> ---
+    yaml_set = yaml_sub.add_parser("-set", help="Modify a value in place")
+    yaml_set.add_argument("--file", help="Path to YAML file")
+    yaml_set.add_argument("--key", help="Key path (e.g. spec.replicas)")
+    yaml_set.add_argument("--value", help="New value to set")
+    yaml_set.set_defaults(func=yaml_tools.set_value)
+
+    # --- dosak yaml convert <file> --to json ---
+    yaml_convert = yaml_sub.add_parser("-convert", help="Convert YAML to JSON or vice versa")
+    yaml_convert.add_argument("--file", help="Path to YAML file")
+    yaml_convert.add_argument("--to", choices=["json", "yaml"], default="json", help="Target format")
+    yaml_convert.set_defaults(func=yaml_tools.convert)
+
+    # --- dosak yaml lint <file> ---
+    yaml_lint = yaml_sub.add_parser("-lint", help="Check YAML syntax")
+    yaml_lint.add_argument("--file", help="Path to YAML file")
+    yaml_lint.set_defaults(func=yaml_tools.lint)
 
     # Parse the arguments
     args = parser.parse_args()
