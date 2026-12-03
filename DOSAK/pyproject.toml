@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dosak"
+version = "0.1.0"
+dependencies = [
+    "psutil",
+    "pyyaml",
+    "requests",
+    "python-dotenv"
+]
+
+[project.scripts]
+dosak = "dosak.cli:main"
