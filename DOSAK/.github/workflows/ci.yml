@@ -32,6 +32,8 @@ jobs:
 
     # 6. Run the tests
     - name: Run Tests
+      env:
+        SYSHEALTH_URL: ${{ secrets.SYSHEALTH_URL }}
       run: pytest
 
     # 7. Test the Docker build
