@@ -12,3 +12,6 @@ health- check cpu, ram and disk usage, check open port and process (DONE)
 yaml parser done 
 api monitor
 log grep
+
+4/12
+I JUST BUILD MY FIRST DOCKER IMAGE
