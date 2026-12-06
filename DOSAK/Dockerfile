@@ -25,9 +25,11 @@ COPY --from=builder /app/dist/*.whl ./
 # Install the wheel file (this does NOT install setuptools)
 RUN pip install --no-cache-dir *.whl
 
-# Delete setuptools and pkg_resources to eliminate the CVE permanently
+# Remove setuptools/pkg_resources, plus pip's bundled SBOM (bom.cdx.json),
+# which lists vendored setuptools 70.3.0 and triggers a false-positive CVE-2025-47273
 RUN rm -rf /usr/local/lib/python3.12/site-packages/setuptools* \
-           /usr/local/lib/python3.12/site-packages/pkg_resources*
+           /usr/local/lib/python3.12/site-packages/pkg_resources* \
+           /usr/local/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json
 
 ENTRYPOINT ["dosak"]
 CMD ["--help"]

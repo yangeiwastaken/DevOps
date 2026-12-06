@@ -15,4 +15,7 @@ log grep
 
 4/12
 I JUST BUILD MY FIRST DOCKER IMAGE
-I JST BUILD A CI/CD PIPELINE
+I JUST BUILD A CI/CD PIPELINE
+
+6/12
+Implemented DevSecOps into the pipeline, currently trying to troubleshoot why container security test failed
