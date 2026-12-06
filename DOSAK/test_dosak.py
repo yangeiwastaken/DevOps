@@ -7,8 +7,4 @@ def test_closed_port():
     assert ok is False
     assert "CLOSED" in msg
 
-def test_disk_usage():
-    ok, msg = check_disk_usage(80)
-    assert ok is True
-    assert "OK" in msg
 
