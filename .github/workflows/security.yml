@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '0 0 * * 1' # <-- NEW: Runs automatically every Monday at midnight!
+    - cron: '0 0 * * 1'
 
 jobs:
   code-security:
@@ -17,7 +17,7 @@ jobs:
     - name: Run Bandit (Python SAST)
       run: |
         pip install bandit
-        # Using || true so it warns but doesn't block yet while you fix issues
+        # Point Bandit to the DOSAK folder
         bandit -r DOSAK/dosak/ -ll || true
 
     - name: Run Safety (Dependency SCA)
@@ -31,7 +31,8 @@ jobs:
     - uses: actions/checkout@v4
     
     - name: Build Docker Image
-      run: docker build -t dosak:test .
+      # Point Docker to the DOSAK folder where the Dockerfile lives
+      run: docker build -t dosak:test ./DOSAK
       
     - name: Run Trivy Vulnerability Scanner
       uses: aquasecurity/trivy-action@master
