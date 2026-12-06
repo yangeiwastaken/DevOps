@@ -18,4 +18,11 @@ I JUST BUILD MY FIRST DOCKER IMAGE
 I JUST BUILD A CI/CD PIPELINE
 
 6/12
-Implemented DevSecOps into the pipeline, currently trying to troubleshoot why container security test failed
+Implemented DevSecOps into the pipeline, currently trying to troubleshoot why container security test (Trivy) failed (FIXED)
+
+Why Trivy scanning failed for previous commits?
+
+Reasons: PIP included SBOM file and has the old version metadata and the Trivy trusted it even though the image already installed the clean version of setuptools, making it a false positive
+
+FIX: just delete the bom.cdx.json file in the pip vendor folder
+

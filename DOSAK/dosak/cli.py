@@ -1,6 +1,6 @@
 import argparse
 import sys
-from dosak.modules import health, yaml_tools
+from dosak.modules import health, yaml_tools, api_tools
 
 def main():
     parser = argparse.ArgumentParser(
@@ -55,6 +55,16 @@ def main():
     yaml_lint = yaml_sub.add_parser("lint", help="Check YAML syntax")
     yaml_lint.add_argument("--file", help="Path to YAML file")
     yaml_lint.set_defaults(func=yaml_tools.lint)
+
+
+    #dosak api
+    api_parser = subparsers.add_parser("api", help="External API and endpoint checks")
+    api_sub = api_parser.add_subparsers(dest="api_command", required=True)
+
+    api_ping = api_sub.add_parser("ping", help="Check if a URL is responding with 200 OK")
+    api_ping.add_argument("url", type=str, help="The full URL to check (e.g., https://google.com)")
+    api_ping.add_argument("--timeout", type=int, default=5, help="Request timeout in seconds")
+    api_ping.set_defaults(func=api_tools.ping_url)
 
     # Parse the arguments
     args = parser.parse_args()
