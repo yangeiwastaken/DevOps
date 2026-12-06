@@ -1,0 +1,45 @@
+name: 2. DevSecOps (Security Scans)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '0 0 * * 1'
+
+jobs:
+  code-security:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Run Bandit (Python SAST)
+      run: |
+        pip install bandit
+        # Point Bandit to the DOSAK folder
+        bandit -r DOSAK/dosak/ -ll || true
+
+    - name: Run Safety (Dependency SCA)
+      run: |
+        pip install safety
+        safety check -r requirements.txt || true
+
+  container-security:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Build Docker Image
+      # Point Docker to the DOSAK folder where the Dockerfile lives
+      run: docker build -t dosak:test ./DOSAK
+      
+    - name: Run Trivy Vulnerability Scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'dosak:test'
+        format: 'table'
+        exit-code: '1' 
+        ignore-unfixed: true
+        vuln-type: 'os,library'
+        severity: 'CRITICAL,HIGH'
