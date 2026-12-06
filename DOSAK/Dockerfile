@@ -1,17 +1,29 @@
+# --- Stage 1: Build the wheel ---
+FROM python:3.12-slim AS builder
+
+WORKDIR /app
+COPY pyproject.toml ./
+COPY dosak/ ./dosak/
+
+# Build the wheel file
+RUN pip install --no-cache-dir --upgrade pip build
+RUN python -m build --wheel
+
+# --- Stage 2: Final Image ---
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-COPY pyproject.toml ./
-COPY dosak/ ./dosak/
+# Upgrade pip and setuptools in the final image
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel
 
-RUN pip install --no-cache-dir --upgrade pip
-RUN pip install --no-cache-dir --upgrade "setuptools>=78.1.1" wheel
-RUN pip install --no-cache-dir .
-RUN rm -rf /usr/local/lib/python3.12/site-packages/setuptools/_vendor
-RUN pip install --no-cache-dir --force-reinstall "setuptools>=78.1.1"
+# Copy ONLY the built wheel file from Stage 1
+COPY --from=builder /app/dist/*.whl ./
+
+# Install the wheel file (this does not trigger a build environment)
+RUN pip install --no-cache-dir *.whl
 
 ENTRYPOINT ["dosak"]
 CMD ["--help"]
