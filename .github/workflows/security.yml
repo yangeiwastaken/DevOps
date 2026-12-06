@@ -18,7 +18,7 @@ jobs:
       run: |
         pip install bandit
         # Using || true so it warns but doesn't block yet while you fix issues
-        bandit -r dosak/ -ll || true
+        bandit -r DOSAK/dosak/ -ll || true
 
     - name: Run Safety (Dependency SCA)
       run: |
