@@ -1,5 +1,9 @@
 # DevOps
-[![1. Continuous Integration (Tests)](https://github.com/yangeiwastaken/DevOps/actions/workflows/test.yml/badge.svg)](https://github.com/yangeiwastaken/DevOps/actions/workflows/test.yml)
+[![Continuous Integration Ubuntu (Tests)](https://github.com/yangeiwastaken/DevOps/actions/workflows/testubuntu.yml/badge.svg)](https://github.com/yangeiwastaken/DevOps/actions/workflows/testubuntu.yml)
+
+[![Continuous Integration Windows(Tests)](https://github.com/yangeiwastaken/DevOps/actions/workflows/testwindows.yml/badge.svg)](https://github.com/yangeiwastaken/DevOps/actions/workflows/testwindows.yml)
+
+[![Continuous Integration MAC (Tests)](https://github.com/yangeiwastaken/DevOps/actions/workflows/testmac.yml/badge.svg)](https://github.com/yangeiwastaken/DevOps/actions/workflows/testmac.yml)
 
 DevOps stuffs
 
