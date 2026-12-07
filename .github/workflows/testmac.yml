@@ -1,4 +1,4 @@
-name: 1. Continuous Integration (Tests)
+name: Continuous Integration MAC (Tests)
 
 on:
   push:
@@ -10,7 +10,7 @@ jobs:
   build-and-test:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [macos-latest]
         python-version: ["3.10","3.12"]
       fail-fast: false
 
