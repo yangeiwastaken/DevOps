@@ -1,4 +1,6 @@
 # DevOps
+[![1. Continuous Integration (Tests)](https://github.com/yangeiwastaken/DevOps/actions/workflows/test.yml/badge.svg)](https://github.com/yangeiwastaken/DevOps/actions/workflows/test.yml)
+
 DevOps stuffs
 
 2/12
@@ -25,4 +27,8 @@ Why Trivy scanning failed for previous commits?
 Reasons: PIP included SBOM file and has the old version metadata and the Trivy trusted it even though the image already installed the clean version of setuptools, making it a false positive
 
 FIX: just delete the bom.cdx.json file in the pip vendor folder
+
+7/12 
+implement caching and os matrix for my test.yml pipeline, with the status badge on this readme
+
 
