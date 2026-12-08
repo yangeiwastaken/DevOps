@@ -41,5 +41,6 @@ tried to implement a reusable test logic for 3 of the os, implement utf 8 encodi
 UTF 8 encoding did really fix the windows pipeline fail
 
 added dependabot, and added ruff, pytest cov, and concurrency control
-
+ 
+precommit is in this repo, remember to run "pre-commit install" per repo clone
 

@@ -1,21 +1,25 @@
 import os
 import requests
 from dotenv import load_dotenv
+
 load_dotenv()
 
-WEBHOOK_URL=os.getenv("SYSHEALTH_URL")
+WEBHOOK_URL = os.getenv("SYSHEALTH_URL")
 
-def send_discord(message: str, *, color: int = 0x00ff00) -> bool:
+
+def send_discord(message: str, *, color: int = 0x00FF00) -> bool:
     if not WEBHOOK_URL:
-        print("Webhook URL is not set. Please set the SYSHEALTH_URL environment variable.")
+        print(
+            "Webhook URL is not set. Please set the SYSHEALTH_URL environment variable."
+        )
         return False
     print("Debug: sending to url '{WEBHOOL_URL}'")
-    payload ={
+    payload = {
         "embeds": [
             {
                 "title": "System Health Notification",
                 "description": message,
-                "color": color
+                "color": color,
             }
         ]
     }

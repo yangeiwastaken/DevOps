@@ -1,10 +1,9 @@
 # test_dosak.py
-from dosak.modules.health import check_port, check_disk_usage
+from dosak.modules.health import check_port
+
 
 def test_closed_port():
     # Test a port that is almost certainly closed
     ok, msg = check_port(9999)
     assert ok is False
     assert "CLOSED" in msg
-
-

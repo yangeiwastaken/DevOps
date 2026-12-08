@@ -2,6 +2,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+
 def count_errors(path: Path, keyword: str) -> Counter:
     counter = Counter()
     with open(path, "r", errors="ignore") as f:
@@ -9,6 +10,7 @@ def count_errors(path: Path, keyword: str) -> Counter:
             if keyword in line:
                 counter[keyword] += 1
     return counter
+
 
 def main():
     parser = argparse.ArgumentParser(description="Count errors in a log file")
