@@ -41,6 +41,16 @@ jobs:
             dosak --help
             dosak health --once
 
+        - name: code linting with Ruff
+          run: |
+            pip install ruff
+            ruff check .
+
+        - name: Coverage test
+          run: |
+            pip install pytest pytest-cov
+            pytest --cov=dosak --cov-report=term-missing
+
 
 
           

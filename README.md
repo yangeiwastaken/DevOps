@@ -38,4 +38,8 @@ implement caching and os matrix for my test.yml pipeline, with the status badge 
 8/12
 tried to implement a reusable test logic for 3 of the os, implement utf 8 encoding to prevent windows fail
 
+UTF 8 encoding did really fix the windows pipeline fail
+
+added dependabot, and added ruff, pytest cov, and concurrency control
+
 
