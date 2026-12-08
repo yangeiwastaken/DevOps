@@ -2,7 +2,15 @@ import argparse
 import sys
 from dosak.modules import health, yaml_tools, api_tools
 
+def forceUTF8() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
 def main():
+    forceUTF8()
+
     parser = argparse.ArgumentParser(
         prog="dosak",
         description="DevOps Swiss Army Knife (DOSAK)")

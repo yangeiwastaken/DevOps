@@ -11,6 +11,8 @@ on:
 jobs:
     run-tests:
         runs-on: ${{ inputs.os }}
+        env:
+            PYTHONUTF8: "1"
         defaults:
             run:
                 working-directory: ./DOSAK
