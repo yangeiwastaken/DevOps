@@ -12,7 +12,7 @@ jobs:
   code-security:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Run Bandit (Python SAST)
       run: |
@@ -28,7 +28,7 @@ jobs:
   container-security:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build Docker Image
       # Point Docker to the DOSAK folder where the Dockerfile lives
