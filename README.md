@@ -35,4 +35,7 @@ FIX: just delete the bom.cdx.json file in the pip vendor folder
 7/12 
 implement caching and os matrix for my test.yml pipeline, with the status badge on this readme
 
+8/12
+tried to implement a reusable test logic for 3 of the os
+
 
